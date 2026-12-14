@@ -1,5 +1,7 @@
+
 import type { Metadata } from "next";
 import { Inter, Playfair_Display, Noto_Nastaliq_Urdu } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 import FloatingNavbar from "@/components/navbar";
@@ -175,11 +177,29 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Google Ads Global Site Tag */}
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18631433179"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-ads-tag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-18631433179');
+          `}
+        </Script>
+
+        {/* Local Business & Website Structured Data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
+
       <body className="bg-[#f8faf9] font-sans antialiased text-[#0a1a0f] selection:bg-[#ffc222] selection:text-[#0a1a0f]">
         <FloatingNavbar />
         <main className="min-h-screen">{children}</main>
